@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\tab}[1]{\begin{array}{|c|c|c|c|}\hline #1\\\hline\end{array}}
+\title{The first $n$ promotion steps determine\\ the first $n+1$ labels of a rectangular increasing tableau}
+\author{Snail (\href{https://github.com/snaildev99}{snaildev99})}
+\date{31 December 2026\\[2pt]\small\url{https://github.com/snaildev99/promotion-digraphs}}
+\begin{document}\maketitle
+\begin{abstract}
+Patrias, Pechenik and Striker conjectured that a rectangular increasing tableau is determined by its promotion digraphs. The conjecture was first
+proved by Qnia28, in Lean, on 31 December 2026. We give a proof by hand, and a second Lean proof, of a stronger statement: if two rectangular increasing tableaux with
+the same number of rows, at least two, have the same promotion arrows out of $1,\dots,n$, then the labels $1,\dots,n$ lie in the same rows of both, and so does $n+1$ if both
+tableaux use it. This is sharp: the label $n+2$ need not be determined. We found the argument independently, but its main idea is essentially that of Qnia28's proof, which gives the stronger statement after small changes. The work was carried out with an AI system and has not been peer reviewed.
+\end{abstract}
+
+\section{Result}
+An \emph{increasing tableau} is a filling of an $r\times c$ rectangle with labels from $[q]=\{1,\dots,q\}$ whose rows increase strictly from left to right and whose
+columns increase strictly from top to bottom. A label may occur several times, or not at all. $K$-gromotion \cite{PPS} is applied $q$ times. In step $a$ the label $a$ is
+removed from the top left cell, leaving a dot, and the labels $a+1,\dots,q,1,\dots,a-1$ are slid in this order: all dots next to a label $b$ and all $b$ next to a dot change
+places at once. At the end the dot is in the bottom right cell and receives the label $a$. If $a$ does not occur, nothing happens. For $1\le i<r$ let $S_i(a)$ be the set of
+labels that move from row $i+1$ up to row $i$ in step $a$. The $i$th \emph{promotion digraph} of \cite{PPS} has an arrow $a\to b$ for every $b\in S_i(a)$. We say that the
+\emph{records} of two tableaux agree in step $a$ if all their sets $S_i(a)$ are equal.
+
+\begin{theorem}\label{main}
+Let $r\ge2$, let $T$ be an $r\times c$ and $T'$ an $r\times c'$ increasing tableau with labels in $[q]$, and let $0\le n\le q$. Suppose that the records of $T$ and $T'$ agree in
+steps $1,\dots,n$. Let $d\le n+1$ be a label. If $d=n+1$, suppose also that $d$ occurs in both tableaux or in neither. Then $d$ occurs in exactly the same rows of $T$ and $T'$.
+\end{theorem}
+
+\begin{corollary}[{\cite[Conjecture 3.28]{PPS}; first proved in \cite{Q}}]\label{conj}
+If $T$ and $T'$ have the same promotion digraphs, then $c=c'$ and $T=T'$.
+\end{corollary}
+\begin{proof} Take $n=q$. Corresponding rows have the same entries, and rows are increasing. \end{proof}
+
+\begin{proposition}\label{sharp}
+For every $n\ge2$ there are two $2\times(n+1)$ increasing tableaux that use the same labels, whose records agree in steps $1,\dots,n$, and that differ in the position of $n+2$.
+\end{proposition}
+
+What was known before: the first version of \cite{PPS} (August 2025) stated Corollary~\ref{conj} as a theorem. The second (July 2026) removed a false lemma and states it as a conjecture. It proves that the digraphs determine the first and last rows and columns, hence the conjecture for two rows or two columns. The difficulty is in the inner rows. There a
+difference between two tableaux can pass from one label to a larger one without any trace in the record of that step. Section~\ref{example} shows the smallest kind of example.
+The proof follows one such difference and shows that the label that started it stays locked in its row until it is too late.
+
+\section{One step}\label{step}
+Fix a step $a$ and write $a+q$ for the label $a$ after it has been recycled. The cyclic order used in the step is then the usual order of integers, and after steps
+$1,\dots,t$ all entries lie in $\{t+1,\dots,t+q\}$. Let $T(i,j)$ be the entries before the step and $T^+(i,j)$ those after it, with $T(i,c+1)=T(r+1,j)=\infty$. Suppose that $a$ occurs. It is the
+least possible entry, so it is only in cell $(1,1)$.
+
+The \emph{path} is the smallest set of cells that contains $(1,1)$ and, with each of its cells $(i,j)\neq(r,c)$, those of the two cells $(i,j+1)$, $(i+1,j)$ whose entry equals
+$m=\min(T(i,j+1),T(i+1,j))$. We say that $(i,j)$ \emph{moves right} if $T(i,j+1)=m$, and then $(i,j+1)$ is \emph{entered from the left}. It \emph{moves down} if $T(i+1,j)=m$, and then
+$(i+1,j)$ is \emph{entered from above}. Both happen if the two entries are equal. Every path cell other than $(r,c)$ has a finite right or lower neighbour, so the path reaches $(r,c)$.
+
+\begin{lemma}\label{path}
+The path is the set of cells that hold a dot at some moment of the step. On the path $T^+(i,j)=m$, except that $T^+(r,c)=a+q$, and off the path $T^+=T$. The set $S_i(a)$ consists of the labels
+$T(i+1,j)$ of the cells $(i+1,j)$ entered from above.
+\end{lemma}
+\begin{proof}
+Define $T^+$ by the formula. We show that just before $b$ is slid, the dots are the path cells $p$ with $T^+(p)\ge b$ and with $p=(1,1)$ or $T(p)<b$, and that every other cell shows $T^+$ if it is a path cell with $T^+(p)<b$, and $T$ otherwise.
+This is true for $b=a+1$. When $b$ is slid, consider a dot $p$. Its upper and left neighbours have $T<T(p)<b$ or do not exist, so a neighbour showing $b$ is the right or the lower one, and because $T^+(p)\ge b$ it carries the minimum $m=b$.
+So $p$ receives $T^+(p)=b$ and that neighbour, a path cell, becomes a dot. Conversely, a path cell $y\ne(1,1)$ with $T(y)=b$ was entered from a path cell $p$ with $T^+(p)=b$, and $T(p)<b$ or $p=(1,1)$, so $p$ was a dot. This proves the claim for the next label.
+\end{proof}
+
+Fix a row $i$ and write $x_j=T(i,j)$, $x^+_j=T^+(i,j)$. A \emph{segment} is a maximal interval $[s,e]$ of columns such that the cells $(i,s),\dots,(i,e)$ are on the path and $(i,j)$ moves right for $s\le j<e$.
+\begin{enumerate}
+\item[(E1)] $x_j\le x_j^+$, with strict inequality on the path, and $x_j^+\le x_{j+1}$ for $j<c$.
+\item[(E2)] $T^+$ is increasing.
+\item[(E3)] The first cell of a segment is $(1,1)$ or is entered from above, and not from the left. If $i<r$, the last cell $(i,e)$ of a segment moves down and not right, so $x_e^+<x_{e+1}$ and $x_e^+\in S_i(a)$.
+\item[(E4)] Let $w<a+q$. If $w=x_K$ and $w\ne a$, then $w$ is in row $i$ of $T^+$ exactly if $(i,K)$ is off the path, or entered from the left, or $w\in S_i(a)$. If $w$ is not in row $i$ of $T$, it is in row $i$ of $T^+$ exactly if $w\in S_i(a)$.
+\item[(E5)] For $i\ge2$, $S_{i-1}(a)$ consists of the entries $x_K$ with $(i,K)$ entered from above.
+\item[(E6)] A step does not change which labels occur, counting $a+q$ as $a$: a path cell other than $(1,1)$ is entered from a cell that receives its entry.
+\end{enumerate}
+\begin{proof}[Proof of (E2)] If $(i,j)$ is off the path, $x^+_j=x_j<x_{j+1}\le x^+_{j+1}$. If $(i,j)$ and $(i,j+1)$ are on the path, $x_j^+\le x_{j+1}<x_{j+1}^+$. If only $(i,j)$ is, it does not move right, so
+$x_j^+<x_{j+1}=x_{j+1}^+$. Columns are treated in the same way, and $a+q$ is larger than all other entries. The other facts are immediate from the definitions.\end{proof}
+
+\section{Two tableaux with the same record}
+\begin{lemma}\label{hop}
+Let $T$ and $T'$ be increasing, with entries in $\{a,\dots,a+q-1\}$, at the start of step $a$, and let both contain $a$. Suppose $S_{i-1}(a)=S'_{i-1}(a)$ if $i\ge2$ and $S_i(a)=S_i'(a)$ if $i<r$. For $i=1$ read $S_0(a)=\emptyset$, and for $i=r$ read $S_r(a)=\emptyset$. Let $u\neq a$ be in row $i$ of $T$ but not in row $i$ of $T'$.
+\begin{enumerate}
+\item[(i)] $u\notin S_{i-1}(a)$.
+\item[(ii)] If $u\notin S_i(a)$, then after the step $u$ is in row $i$ of $T$ but not of $T'$.
+\item[(iii)] If $u\in S_i(a)$, then $i\ge2$ and $S_{i-1}(a)$ has an element larger than $u$. Let $w$ be the smallest one. After the step $w$ is in row $i$ of $T$ but not of $T'$. Write $u=x_m$ and $w=x_K$ in row $i$ of $T$. Then $2\le m<K$,
+the cells $(i,l)$ with $m-1\le l\le K-1$ are on the path of $T$ and move right, no $(i,l)$ with $m\le l\le K-1$ is entered from above, and $(i,K)$ is entered from above.
+\end{enumerate}\end{lemma}
+In case (iii) we say that the difference \emph{hops} from $u$ to $w$.
+\begin{proof}
+(i) By (E5) for $T'$, the elements of $S'_{i-1}(a)$ are in row $i$ of $T'$.
+(ii) By (i) the cell of $u$ in row $i$ of $T$ is off the path or entered from the left, so $u$ stays in the row by (E4). It does not enter row $i$ of $T'$, again by (E4).
+
+(iii) Now $i<r$. \emph{In $T$}, $u=T(i+1,k)$ for a cell $(i+1,k)$ entered from above. So $x_k^+=u$ and $x_k<u\le x_{k+1}$. As $u$ is in row $i$, $u=x_{k+1}$. So $m=k+1\ge2$ and $(i,m-1)$ moves right. Let $e$ be the end of the segment of $(i,m)$. By (E3),
+$y=x_e^+$ is in $S_i(a)$, and $y>x_e\ge u$. Let $v$ be the smallest element of $S_i(a)$ larger than $u$.
+
+\emph{In $T'$}, write $x'$ for the entries of row $i$. There is a path cell $(i,k')$ with $x'^+_{k'}=u$. Since $u$ is not in the row, $x'_{k'+1}>u$ and $(i,k')$ ends its segment. There is also a path cell $(i,e')$ with $x'^+_{e'}=v$, and $e'>k'$ because $v>u$. The segment of $(i,e')$
+starts at some $s>k'$, so $(i,s)$ is entered from above, $i\ge2$, and $x'_s\in S_{i-1}(a)$. Moreover $u<x'_{k'+1}\le x'_s\le x'_{e'}<v$. So $w$ exists and $u<w<v$. In particular $w\notin S_i(a)$. Write $w=x'_{K'}$ with $(i,K')$ entered from above, and note $K'>k'$. If $(i,K')$ were also entered from the
+left, its segment would start at some $s_0$ with $k'<s_0<K'$, and $x'_{s_0}$ would be an element of $S_{i-1}(a)$ between $u$ and $w$, against the choice of $w$. So by (E4) $w$ is not in row $i$ of $T'$ after the step.
+
+\emph{Back in $T$}, $(i,K)$ is entered from above and $K>m$. If $e<K$, then $u<y=x_e^+<x_{e+1}\le x_K=w<v$ with $y\in S_i(a)$, against the choice of $v$. So $e\ge K$, and $(i,l)$ moves right for $m-1\le l\le K-1$. The cell $(i,m)$ is not entered from above by (i), and for $m<l<K$ the cell $(i,l)$ is not either, because
+$u<x_l<w$. Finally, $(i,K)$ is entered from the left, so $w$ stays in row $i$ of $T$ by (E4).
+\end{proof}
+
+\section{Locked labels}
+From now on consider a single tableau $T$ at the start of a step, and a row $i\ge2$. Write $a_j=T(i-1,j)$ and $x_j=T(i,j)$, with $a_{c+1}=x_{c+1}=\infty$. For entries $d=x_k<u=x_m$ of row $i$ let $M$ be the number of $j$ with $a_j<u$, and let $g=M-m+1$. Since $a_m<x_m=u$, we have $M\ge m$ and $g\ge1$.
+
+\begin{definition} The pair $(d,u)$ is \emph{locked} in row $i$ if $a_{j+g}<x_j$ for all $k\le j<m$. \end{definition}
+Here $j+g\le M$. The number $g$ is the amount by which row $i-1$ can shift to the left before $d$ can escape upwards.
+
+\begin{lemma}[A lock is created]\label{create}
+Let $2\le k<K$. Suppose that the cells $(i,l)$ with $k-1\le l\le K-1$ are on the path and move right, that none of $(i,l)$ with $k\le l\le K-1$ is entered from above, and that $(i,K)$ is entered from above. Then after the step $(x_k,x_K)$ is locked in row $i$.
+\end{lemma}
+\begin{proof}
+Let $w=x_K$. After the step $x_l^+=x_{l+1}$ for $k-1\le l\le K-1$, so $x_k$ is in column $k-1$ and $w$ in column $K-1$. Since $(i,K)$ is entered from above, $a_K^+=w$. So exactly $K-1$ entries of row $i-1$ are less than $w$, and the new value of $g$ is $1$. We need
+$a_{l}^+<x_{l}$ for $k\le l\le K-1$. If $(i-1,l)$ is off the path, $a_l^+=a_l<x_l$. If it is on the path, it does not move down, so $a_l^+=a_{l+1}<x_l$.
+\end{proof}
+
+\begin{lemma}[A lock persists]\label{persist}
+Let $(d,u)$ be locked in row $i$ before step $a$, with $u\notin S_{i-1}(a)$. Then no cell $(i,l)$ with $k\le l\le m$ is entered from above. If such a cell $(i,l)$ is on the path, then $k\ge2$ and the cells $(i,k-1),\dots,(i,l-1)$ are on the path and move right. After the step $(d,u)$ is locked in row $i$. In particular $d$ is still in row $i$.
+\end{lemma}
+\begin{proof}
+If $a$ does not occur, nothing changes. Otherwise there are two cases.
+
+\emph{Case 1: some path cell $(i-1,l_0)$ has $k\le l_0\le M$.} We claim that $g\ge2$, and that every path cell $(i-1,l)$ with $k\le l\le M-1$ moves right and not down. If $k\le l<m$, then $a_{l+1}\le a_{l+g}<x_l$. If $g=1$, then $M=m$, and by what was just said the path reaches $(i-1,m)$. There
+$a_{m+1}\ge u=x_m$, so the path moves down to $(i,m)$ and $u\in S_{i-1}(a)$, which is excluded. So $g\ge2$, that is, $M\ge m+1$. If $m\le l\le M-1$, then $a_{l+1}\le a_M<u\le x_l$. This proves the claim. It follows that no $(i,l)$ with $k\le l\le m$ is entered from above.
+The path moves right in row $i-1$ up to column $M$. So $a_M^+=\min(a_{M+1},x_M)\ge u$, while $a_{M-1}^+\le a_M<u$. The number of entries of row $i-1$ less than $u$ becomes $M^+=M-1$.
+
+\emph{Case 2: there is no such path cell.} Then no $(i,l)$ with $k\le l\le m$ is entered from above, since $m\le M$. The entries $a_k,\dots,a_M$ do not change, and $M^+=M$.
+
+In both cases $a_l^+\le a_{l+1}$ by (E1). A path cell $(i,l)$ with $k\le l\le m$ is entered from the left only. So then $k\ge2$ and the cells $(i,k-1),\dots,(i,l-1)$ are on the path and move right. There are three possibilities for row $i$.
+\begin{enumerate}
+\item[(A)] $(i,k)$ is off the path. Then columns $k,\dots,m$ of row $i$ do not change.
+\item[(B)] $(i,k)$ is on the path and $(i,m)$ is not. Then $d$ moves to column $k-1$ and $u$ stays in column $m$.
+\item[(C)] $(i,m)$ is on the path. Then $x_j^+=x_{j+1}$ for $k-1\le j\le m-1$, and $d$ and $u$ both move one column to the left.
+\end{enumerate}
+Let $g^+$ be the new value of $g$. We check the inequalities $a^+_{j+g^+}<x_j^+$ between the new columns of $d$ and $u$.
+
+Case 1 with (A) or (B): $g^+=g-1$. For $k\le j<m$, $a^+_{j+g-1}\le a_{j+g}<x_j\le x_j^+$. In (B) also $j=k-1$ is needed: $a^+_{k+g-2}\le a_{k+g-1}<a_{k+g}<x_k=x^+_{k-1}$.
+
+Case 1 with (C): $g^+=g$. For $k-1\le j\le m-2$, $a^+_{j+g}\le a_{(j+1)+g}<x_{j+1}=x_j^+$.
+
+Case 2 with (A) or (B): $g^+=g$. For $k\le j<m$ the column $j+g$ lies between $k$ and $M$, so $a^+_{j+g}=a_{j+g}<x_j\le x_j^+$. In (B) also $a^+_{k-1+g}=a_{k-1+g}<a_{k+g}<x_k=x^+_{k-1}$.
+
+Case 2 with (C): $g^+=g+1$. For $k-1\le j\le m-2$, $a^+_{j+g+1}=a_{(j+1)+g}<x_{j+1}=x_j^+$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+For $t\le n$ the label $t$ occurs in $T$ exactly if $S_1(t)\ne\emptyset$, by (E6) and because the path starts in row 1 and has to leave it, as $r\ge2$. So the labels $1,\dots,n$ that occur are the same in $T$ and $T'$. Let $d\le n+1$ occur in both tableaux, and suppose that $d$ is in row $i$ of $T$ but not of $T'$. (The other case is symmetric.)
+Let $T_t$ and $T'_t$ be the tableaux after steps $1,\dots,t$. We follow the difference for $t=0,\dots,d-1$ by choosing labels $u_t\ge d$ that are in row $i$ of $T_t$ but not of $T'_t$. Let $u_0=d$. For $1\le t\le d-1\le n$, if $t$ occurs in neither tableau let $u_t=u_{t-1}$. Otherwise it occurs in both, and Lemma~\ref{hop} applies with
+$u=u_{t-1}\geq d>t$. It gives $u_t=u_{t-1}$, or a hop to some $u_t>u_{t-1}$.
+
+At time $d-1$ all entries are at least $d$, so $d$ is only in cell $(1,1)$ of $T_{d-1}$, and also of $T'_{d-1}$.
+
+\emph{There is no hop.} Then $d=u_{d-1}$ is in row $i$ of $T_{d-1}$, so $i=1$. But $d$ is in row 1 of $T'_{d-1}$ as well, a contradiction.
+
+\emph{There is a hop.} Then $i\ge2$ by Lemma~\ref{hop}. We claim that from the first hop on, $(d,u_t)$ is locked in row $i$ of $T_t$. At the first hop, from $d=x_m$ to $w=x_K$, Lemma~\ref{hop}(iii) gives the hypotheses of Lemma~\ref{create} with $k=m$. In a later step $t$ let $(d,u)$ be locked before the step, $u=u_{t-1}$. By Lemma~\ref{hop}(i),
+$u\notin S_{i-1}(t)$, so Lemma~\ref{persist} applies. If there is no hop in this step, we are done. If there is one, from $u=x_m$ to $w=x_K$, let $d=x_k$. By Lemma~\ref{hop}(iii) the cells $(i,l)$ with $m-1\le l\le K-1$ are on the path and move right, those with $m\le l\le K-1$ are not entered from above, and $(i,K)$ is. In particular $(i,m)$ is on the path. By
+Lemma~\ref{persist} no $(i,l)$ with $k\le l\le m$ is entered from above, $k\ge2$, and $(i,k-1),\dots,(i,m-1)$ are also on the path and move right. Lemma~\ref{create} now shows that $(d,w)$ is locked after the step.
+
+So $d$ is in row $i\ge2$ of $T_{d-1}$, but it is only in cell $(1,1)$. This contradiction proves the theorem. \qed
+
+\begin{remark} The argument for row $i$ uses only $S_{i-1}$, $S_i$ and which labels occur. So the one or two digraphs next to a row determine that row. They also show which labels occur, because the path of a step crosses every boundary between rows.\end{remark}
+
+\section{Examples}\label{example}
+\paragraph{A hop.} These two tableaux differ only in row 2, where the labels are $2,5,6,7$ and $2,4,5,7$.
+\[T=\tab{1&2&3&4\\\hline2&5&6&7\\\hline4&6&8&9}\qquad T'=\tab{1&2&3&4\\\hline2&4&5&7\\\hline4&6&8&9}\]
+In step 1 both have $S_1(1)=\{2,7\}$ and $S_2(1)=\{4,9\}$. The label $4$ is in row 2 of $T'$ but not of $T$. After the step it is in row 2 of both, and this difference has hopped from $4$ to $7$: now $7$ is in row 2 of $T'$ but not of $T$. The label $6$, in row 2 of $T$ but not of $T'$, has not moved. The records disagree in step 2, as they must by
+Theorem~\ref{main}: the first label in a different place is $4$, so the records cannot agree in all of the steps $1,2,3$.
+
+\begin{proof}[Proof of Proposition~\ref{sharp}] Take the rows
+\[T:\ \begin{array}{l}1,2,\dots,n-1,n+1,n+2\\2,3,\dots,n,n+3,n+4\end{array}\qquad T':\ \begin{array}{l}1,2,\dots,n-1,n+1,n+3\\2,3,\dots,n,n+2,n+4\end{array}\]
+Write $x$ for the last entry of the first row and $y$ for the entry $n$th from the left in the second row, so $\{x,y\}=\{n+2,n+3\}$. We claim that in steps $1,\dots,n$ the path never compares $x$ with $y$. In step 1 it leaves row 1 in column $n-1$, where $n$ is below and $n+1$ to the right, and then
+runs along row 2, so neither $x$ nor $y$ is compared with anything. After step $1$ the row of $x$ is $2,\dots,n+1,x$ and the row of $y$ is $3,\dots,n,y,n+4,1+q$. In steps $a=2,\dots,n$ the path runs along the whole first row, and the
+relevant part moves one column to the left each time. Here $y$ is compared only with $n+1$, as the lower and the right neighbour of the cell of $n$, and $x$ only with $n+4$, as the right and the lower neighbour of the cell of $n+1$. The result is the same for both tableaux. So both tableaux have the same path and the same record in these steps, with $x$ and $y$ in corresponding cells. Before step $n+1$ the entries $n+1$, $x$, $y$ are in cells $(1,1)$, $(1,2)$, $(2,1)$. The path of $T$ goes right and that of $T'$ goes down, so $n+2\in S'_1(n+1)\setminus S_1(n+1)$.
+\end{proof}
+
+\section{Checks and credits}
+\paragraph{Lean.} Theorem~\ref{main} and Corollary~\ref{conj} are formally proved in Lean~4 with Mathlib, in the file \texttt{lean/PromotionDigraphs.lean} of the repository (theorems \texttt{prefix\_rows} and \texttt{main}). The file follows the proof above. It uses the literal
+definition of the sliding process, taken word for word from the formal statement on Left to Solve, and only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Proposition~\ref{sharp} is not formalized. We checked its tableaux by computer for $2\le n\le12$.
+
+\paragraph{Relation to the first proof.} After finding this argument we compared it with \cite{Q}. Both follow a label $d$ together with a partner $u$ that is in a row of one tableau and not of the other, let the partner hop to the next label that leaves the row, and show that $d$ can never leave its row. The invariant
+of \cite{Q} is a slightly weaker form of our lock, with $a_{j+g}\le x_j$. The proof in \cite{Q} is stated for all $q$ steps, but it uses only the steps needed for Theorem~\ref{main}, up to two short additions. So Theorem~\ref{main} should be seen as a sharper reading of that proof, not as a new method.
+
+\paragraph{Credits.} The conjecture and all definitions are due to Patrias, Pechenik and Striker~\cite{PPS}. The first proof of Conjecture 3.28 is the Lean proof by Qnia28~\cite{Q}, accepted on Left to Solve on 31 December 2026. We found Theorem~\ref{main} on the same day, before seeing that proof.
+Qnia28 also wrote the formal statement that our Lean file uses, after a review by jswiergo pointed out that an earlier version was wrong for one-row tableaux. The proofs, code and text here were produced by Claude (Anthropic) under the direction of Snail and checked only by other AI agents. No human expert has reviewed them.
+
+\begin{thebibliography}{9}
+\bibitem{PPS} R. Patrias, O. Pechenik and J. Striker, \emph{Promotion digraphs}, \href{https://arxiv.org/abs/2508.10969}{arXiv:2508.10969}, version of July 2026.
+\bibitem{Q} Qnia28, Lean proof of \texttt{arxiv-2508.10969-c2}, \href{https://lefttosolve.com/p/arxiv-2508.10969-c2}{Left to Solve}, 31 December 2026, \href{https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-2508.10969-c2.lean}{file}.
+\end{thebibliography}
+\end{document}
