@@ -17,6 +17,8 @@ For n = q this is the conjecture. The label n + 2 need not be determined, so the
 
 `python -I check.py` needs Python 3.9 or newer and takes about a second. It tests the statement on every filling of some small shapes and should report `violations 0` on each line.
 
+`python -I checks/check_lemmas.py` takes about ten seconds and also tests each lemma of the paper. `checks/full.c` is a second program for much larger tests. Its largest run covered all 113,272,792 fillings with 2 to 12 rows and labels up to 13, and found no failure. The commands are at the top of the file.
+
 The Lean file was checked as a single file with Lean 4.37.1 and Mathlib v4.37.1, and uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. To repeat this you need [elan](https://github.com/leanprover/elan) and about 10 GB for Lean and Mathlib:
 
 ```sh

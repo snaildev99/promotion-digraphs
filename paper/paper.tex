@@ -26,7 +26,7 @@ labels that move from row $i+1$ up to row $i$ in step $a$. The $i$th \emph{promo
 
 \begin{theorem}\label{main}
 Let $r\ge2$, let $T$ be an $r\times c$ and $T'$ an $r\times c'$ increasing tableau with labels in $[q]$, and let $0\le n\le q$. Suppose that the records of $T$ and $T'$ agree in
-steps $1,\dots,n$. Let $d\le n+1$ be a label. If $d=n+1$, suppose also that $d$ occurs in both tableaux or in neither. Then $d$ occurs in exactly the same rows of $T$ and $T'$.
+steps $1,\dots,n$. Let $d\le n+1$ be a label. If $d=n+1$, suppose also that $d$ occurs in both tableaux or in neither, or that it occurs outside the first row of one of them. Then $d$ occurs in exactly the same rows of $T$ and $T'$.
 \end{theorem}
 
 \begin{corollary}[{\cite[Conjecture 3.28]{PPS}; first proved in \cite{Q}}]\label{conj}
@@ -39,7 +39,7 @@ For every $n\ge2$ there are two $2\times(n+1)$ increasing tableaux that use the 
 \end{proposition}
 
 What was known before: the first version of \cite{PPS} (August 2025) stated Corollary~\ref{conj} as a theorem. The second (July 2026) removed a false lemma and states it as a conjecture. It proves that the digraphs determine the first and last rows and columns, hence the conjecture for two rows or two columns. The difficulty is in the inner rows. There a
-difference between two tableaux can pass from one label to a larger one without any trace in the record of that step. Section~\ref{example} shows the smallest kind of example.
+difference between two tableaux can pass from one label to a larger one without any trace in the record of that step. Section~\ref{example} shows a small example.
 The proof follows one such difference and shows that the label that started it stays locked in its row until it is too late.
 
 \section{One step}\label{step}
@@ -142,19 +142,19 @@ Case 2 with (C): $g^+=g+1$. For $k-1\le j\le m-2$, $a^+_{j+g+1}=a_{(j+1)+g}<x_{j
 \end{proof}
 
 \section{Proof of Theorem~\ref{main}}
-For $t\le n$ the label $t$ occurs in $T$ exactly if $S_1(t)\ne\emptyset$, by (E6) and because the path starts in row 1 and has to leave it, as $r\ge2$. So the labels $1,\dots,n$ that occur are the same in $T$ and $T'$. Let $d\le n+1$ occur in both tableaux, and suppose that $d$ is in row $i$ of $T$ but not of $T'$. (The other case is symmetric.)
+For $t\le n$ the label $t$ occurs in $T$ exactly if $S_1(t)\ne\emptyset$, by (E6) and because the path starts in row 1 and has to leave it, as $r\ge2$. So the labels $1,\dots,n$ that occur are the same in $T$ and $T'$. Let $d\le n+1$ be a label that is in row $i$ of $T$ but not of $T'$. (The other case is symmetric.) We show that $i=1$ and that $d$ does not occur in $T'$ at all. This proves the theorem. It is impossible for $d\le n$, and also if $d$ occurs in both tableaux. If $d=n+1$ occurs outside the first row of one tableau, it follows that it is in the same row of the other one, so it occurs in both.
 Let $T_t$ and $T'_t$ be the tableaux after steps $1,\dots,t$. We follow the difference for $t=0,\dots,d-1$ by choosing labels $u_t\ge d$ that are in row $i$ of $T_t$ but not of $T'_t$. Let $u_0=d$. For $1\le t\le d-1\le n$, if $t$ occurs in neither tableau let $u_t=u_{t-1}$. Otherwise it occurs in both, and Lemma~\ref{hop} applies with
 $u=u_{t-1}\geq d>t$. It gives $u_t=u_{t-1}$, or a hop to some $u_t>u_{t-1}$.
 
-At time $d-1$ all entries are at least $d$, so $d$ is only in cell $(1,1)$ of $T_{d-1}$, and also of $T'_{d-1}$.
+At time $d-1$ all entries are at least $d$, so $d$ is only in cell $(1,1)$ of $T_{d-1}$, and the same holds for $T'_{d-1}$ if $T'$ contains $d$.
 
-\emph{There is no hop.} Then $d=u_{d-1}$ is in row $i$ of $T_{d-1}$, so $i=1$. But $d$ is in row 1 of $T'_{d-1}$ as well, a contradiction.
+\emph{There is no hop.} Then $d=u_{d-1}$ is in row $i$ of $T_{d-1}$, so $i=1$. If $T'$ contained $d$, then $d$ would be in row 1 of $T'_{d-1}$ as well, against the choice of $u_{d-1}$.
 
 \emph{There is a hop.} Then $i\ge2$ by Lemma~\ref{hop}. We claim that from the first hop on, $(d,u_t)$ is locked in row $i$ of $T_t$. At the first hop, from $d=x_m$ to $w=x_K$, Lemma~\ref{hop}(iii) gives the hypotheses of Lemma~\ref{create} with $k=m$. In a later step $t$ let $(d,u)$ be locked before the step, $u=u_{t-1}$. By Lemma~\ref{hop}(i),
 $u\notin S_{i-1}(t)$, so Lemma~\ref{persist} applies. If there is no hop in this step, we are done. If there is one, from $u=x_m$ to $w=x_K$, let $d=x_k$. By Lemma~\ref{hop}(iii) the cells $(i,l)$ with $m-1\le l\le K-1$ are on the path and move right, those with $m\le l\le K-1$ are not entered from above, and $(i,K)$ is. In particular $(i,m)$ is on the path. By
 Lemma~\ref{persist} no $(i,l)$ with $k\le l\le m$ is entered from above, $k\ge2$, and $(i,k-1),\dots,(i,m-1)$ are also on the path and move right. Lemma~\ref{create} now shows that $(d,w)$ is locked after the step.
 
-So $d$ is in row $i\ge2$ of $T_{d-1}$, but it is only in cell $(1,1)$. This contradiction proves the theorem. \qed
+So $d$ is in row $i\ge2$ of $T_{d-1}$, but it is only in cell $(1,1)$. So there cannot be a hop. \qed
 
 \begin{remark} The argument for row $i$ uses only $S_{i-1}$, $S_i$ and which labels occur. So the one or two digraphs next to a row determine that row. They also show which labels occur, because the path of a step crosses every boundary between rows.\end{remark}
 
@@ -171,9 +171,15 @@ runs along row 2, so neither $x$ nor $y$ is compared with anything. After step $
 relevant part moves one column to the left each time. Here $y$ is compared only with $n+1$, as the lower and the right neighbour of the cell of $n$, and $x$ only with $n+4$, as the right and the lower neighbour of the cell of $n+1$. The result is the same for both tableaux. So both tableaux have the same path and the same record in these steps, with $x$ and $y$ in corresponding cells. Before step $n+1$ the entries $n+1$, $x$, $y$ are in cells $(1,1)$, $(1,2)$, $(2,1)$. The path of $T$ goes right and that of $T'$ goes down, so $n+2\in S'_1(n+1)\setminus S_1(n+1)$.
 \end{proof}
 
+\begin{remark} If the tableaux may use different labels, sharpness is much simpler. Take two $2\times1$ columns, one with the labels $n+1,n+2$ and one with $n+2,n+3$. Nothing happens in steps $1,\dots,n$, and $n+2$ is in different rows. The label $n+1$ is in the first row of one of them and not in the other, so the
+condition on $n+1$ in Theorem~\ref{main} is needed too.\end{remark}
+
 \section{Checks and credits}
 \paragraph{Lean.} Theorem~\ref{main} and Corollary~\ref{conj} are formally proved in Lean~4 with Mathlib, in the file \texttt{lean/PromotionDigraphs.lean} of the repository (theorems \texttt{prefix\_rows} and \texttt{main}). The file follows the proof above. It uses the literal
-definition of the sliding process, taken word for word from the formal statement on Left to Solve, and only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Proposition~\ref{sharp} is not formalized. We checked its tableaux by computer for $2\le n\le12$.
+definition of the sliding process, taken word for word from the formal statement on Left to Solve, and only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The case of a label $n+1$ outside the first row of only one tableau is not stated there, and Proposition~\ref{sharp} is not formalized. We checked the tableaux of the proposition by computer for $2\le n\le12$.
+
+\paragraph{Computer checks.} A second program, written from the definitions alone, tested the theorem on all $113{,}272{,}792$ increasing tableaux with $2$ to $12$ rows, any number of columns, and labels in $[13]$, for every $n$ and every pair. It also tested Lemmas~\ref{hop}, \ref{create} and~\ref{persist} exactly as first drafted on the same tableaux, and the theorem on
+about 24 million random and optimised pairs with up to 8 rows, 14 columns and 120 labels. It found no failure. A second hop of the same difference never appeared in these pairs. The proof does not exclude it, and that part was tested only through the lemmas.
 
 \paragraph{Relation to the first proof.} After finding this argument we compared it with \cite{Q}. Both follow a label $d$ together with a partner $u$ that is in a row of one tableau and not of the other, let the partner hop to the next label that leaves the row, and show that $d$ can never leave its row. The invariant
 of \cite{Q} is a slightly weaker form of our lock, with $a_{j+g}\le x_j$. The proof in \cite{Q} is stated for all $q$ steps, but it uses only the steps needed for Theorem~\ref{main}, up to two short additions. So Theorem~\ref{main} should be seen as a sharper reading of that proof, not as a new method.
